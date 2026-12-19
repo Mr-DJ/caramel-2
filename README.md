@@ -73,6 +73,23 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/hf download naklecha/caramel-2 config.json tokenizer.json model.safetensors vocoder.safetensors voices.safetensors --local-dir weights
 ```
 
+### Windows / NVIDIA GPU (PyTorch port)
+
+This fork adds a PyTorch port (`caramel_torch.py`) for Windows and NVIDIA GPUs,
+because upstream MLX only runs on Apple Silicon. Run the setup script from
+PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
+```
+
+It creates `.venv`, installs the requirements plus PyTorch/safetensors, downloads
+the weights and generates a test clip. Manual commands, requirements and notes are
+in [WINDOWS.md](WINDOWS.md). On Windows use `caramel_torch.py` instead of
+`caramel.py`; the original `caramel.py` (MLX) is unchanged for Apple Silicon, and
+`web.py` uses the PyTorch engine. Prompting and quality tips are in
+[PROMPTING.md](PROMPTING.md).
+
 ## make it talk
 
 ```bash
